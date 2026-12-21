@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://beleggerskompas.be/sitemap.xml
