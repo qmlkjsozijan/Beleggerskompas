@@ -51,6 +51,7 @@ canvas{width:100%;height:240px;display:block}
 details{background:var(--card);border:1px solid var(--bd);border-radius:8px;margin:8px 0;padding:12px 16px}
 summary{cursor:pointer;font-weight:600}
 details p{margin:8px 0 0;color:var(--mu)}
+a{color:var(--ac)}
 footer{margin-top:32px;font-size:13px;color:var(--mu);border-top:1px solid var(--bd);padding-top:14px}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="9bfb1192-a228-4bc1-8712-2f1447131f0a"></script>
@@ -84,10 +85,10 @@ footer{margin-top:32px;font-size:13px;color:var(--mu);border-top:1px solid var(-
 <div><span>Totaal ingelegd</span><b id="o2">–</b></div>
 <div><span>Rendement (vóór belasting)</span><b id="o3">–</b></div>
 <div><span>Waarde in euro’s van vandaag</span><b id="o4">–</b></div>
-<div><span>Kosten kosten je</span><b id="o5">–</b></div>
+<div><span>Verlies door kosten</span><b id="o5">–</b></div>
 </div>
 <canvas id="ch" role="img" aria-label="Grafiek van de groei van je vermogen"></canvas>
-<p class="note">Berekend met maandelijkse kapitalisatie en inleg aan het einde van elke maand. Rendement is een aanname, geen belofte. De belasting op je winst zit hier niet in, gebruik daarvoor de tab Meerwaardebelasting.</p>
+<p class="note">Het ingevoerde rendement is een effectief jaarrendement, omgerekend naar maanden. Kosten worden daarvan afgetrokken en de inleg gebeurt aan het einde van elke maand. Rendement is een aanname, geen belofte. De belasting op je winst zit hier niet in, gebruik daarvoor de tab Meerwaardebelasting.</p>
 </div>
 </div>
 </section>
@@ -108,11 +109,11 @@ footer{margin-top:32px;font-size:13px;color:var(--mu);border-top:1px solid var(-
 <div class="big"><span>Maandelijks in te leggen</span><b id="d1">–</b></div>
 <div><span>Totaal ingelegd</span><b id="d2">–</b></div>
 <div><span>Daarvan rendement</span><b id="d3">–</b></div>
-<div><span>Bij 2 punten minder rendement</span><b id="d5">–</b></div>
-<div><span>Bij 2 punten meer rendement</span><b id="d6">–</b></div>
+<div><span>Maandelijkse inleg bij 2 punten minder rendement</span><b id="d5">–</b></div>
+<div><span>Maandelijkse inleg bij 2 punten meer rendement</span><b id="d6">–</b></div>
 </div>
 <p class="note" id="dn"></p>
-<p class="note">Berekend met maandelijkse kapitalisatie en inleg aan het einde van elke maand, na aftrek van kosten. Rendement is een aanname, geen belofte, bekijk daarom ook de scenario’s met meer of minder rendement. Belasting op je winst zit hier niet in.</p>
+<p class="note">Het ingevoerde rendement is een effectief jaarrendement, omgerekend naar maanden, na aftrek van kosten. De inleg gebeurt aan het einde van elke maand. Rendement is een aanname, geen belofte, bekijk daarom ook de scenario’s met meer of minder rendement. Belasting op je winst zit hier niet in.</p>
 </div>
 </div>
 </section>
@@ -123,8 +124,8 @@ footer{margin-top:32px;font-size:13px;color:var(--mu);border-top:1px solid var(-
 <label for="b">Aankoopwaarde (€) <small>of de waarde op 31/12/2025 als je vóór 2026 kocht</small></label><input id="b" type="number" inputmode="decimal" value="30000" min="0">
 <label for="s">Verkoopwaarde (€)</label><input id="s" type="number" inputmode="decimal" value="52000" min="0">
 <label for="o">Andere gerealiseerde winsten (+) of verliezen (−) dit jaar (€)</label><input id="o" type="number" inputmode="decimal" value="0">
-<label for="e">Vrijstelling (€) <small>10.000 in 2026, wordt geïndexeerd</small></label><input id="e" type="number" inputmode="decimal" value="10000" min="0">
-<label for="bd">Obligatiegedeelte van het fonds (%) <small>0 voor een zuiver aandelenfonds</small></label><input id="bd" type="number" inputmode="decimal" value="0" min="0" max="100">
+<label for="e">Vrijstelling (€) <small>10.000 per persoon, met overdracht tot 15.000</small></label><input id="e" type="number" inputmode="decimal" value="10000" min="0">
+<label for="bd">Waarvan rentedeel (TIS) in € <small>alleen bij fondsen met obligaties, zie je bankafschrift of fondsfiche, anders 0</small></label><input id="bd" type="number" inputmode="decimal" value="0" min="0">
 </div>
 <div class="card">
 <div class="res">
@@ -135,28 +136,30 @@ footer{margin-top:32px;font-size:13px;color:var(--mu);border-top:1px solid var(-
 <div><span>Terug te vorderen via aangifte</span><b id="t5">–</b></div>
 </div>
 <p class="note" id="tn"></p>
-<p class="note">Indicatieve berekening, geen belasting- of beleggingsadvies. Niet gemodelleerd: overdracht van een ongebruikte vrijstelling, bijzondere producten en je persoonlijke situatie. Controleer altijd bij <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/meerwaardebelasting" style="color:var(--ac)">FOD Financiën</a>.</p>
+<p class="note">Indicatieve berekening, geen belasting- of beleggingsadvies. Vul de vrijstelling zelf in, inclusief eventuele overgedragen bedragen. Niet inbegrepen: beurstaks, makelaarskosten, dividendbelasting, bijzondere producten en overgangsregels. Laatst bijgewerkt: december 2026. Controleer altijd bij <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/meerwaardebelasting">FOD Financiën</a>.</p>
 </div>
 </div>
 </section>
 
 <section id="uitleg">
 <details open><summary>Wat is de meerwaardebelasting?</summary><p>Sinds 1 januari 2026 betaal je meestal 10% belasting op winst die je realiseert bij de verkoop van financiële activa zoals aandelen, obligaties en fondsen. Elke belastingplichtige heeft een jaarlijkse vrijstelling van 10.000 euro, die geïndexeerd wordt. Alleen meerwaarden vanaf 2026 tellen mee, winsten van vroeger blijven buiten schot.</p></details>
-<details><summary>Opt-in of opt-out?</summary><p>Bij opt-in houdt je bank automatisch 10% in op elke winst, zonder rekening te houden met je vrijstelling of minderwaarden. Je kan dat achteraf terugvorderen via je belastingaangifte. Bij opt-out geef je je meerwaarden zelf aan. Je keuze geldt doorgaans voor een volledig kalenderjaar en een wijziging gaat in op 1 januari van het volgende jaar.</p></details>
-<details><summary>Wat is de Reynders-taks?</summary><p>Bij fondsen die minstens 10% in obligaties beleggen, geldt 30% roerende voorheffing op het obligatiegedeelte van de meerwaarde. Op de rest van de winst komt de meerwaardebelasting van 10%.</p></details>
+<details><summary>Opt-in of opt-out?</summary><p>Bij opt-in houdt je bank automatisch 10% in op elke winst, zonder rekening te houden met je vrijstelling of minderwaarden. Je kan dat achteraf terugvorderen via je belastingaangifte. Bij opt-out geef je je meerwaarden zelf aan. Je keuze geldt doorgaans voor een volledig kalenderjaar en een wijziging gaat in op 1 januari van het volgende jaar. Alleen een Belgische bank of broker kan inhouden: bij een buitenlandse broker moet je je meerwaarden doorgaans zelf aangeven.</p></details>
+<details><summary>Wat is de Reynders-taks?</summary><p>Bij fondsen die (meer dan) 10% in obligaties beleggen, geldt 30% roerende voorheffing op het deel van de winst dat uit rente komt, de TIS (te vinden op je bankafschrift of de fondsfiche). Daarop geldt geen vrijstelling. Op de rest van de winst komt de meerwaardebelasting van 10%.</p></details>
+<details><summary>Kan ik mijn vrijstelling overdragen?</summary><p>Ja, beperkt. Gebruik je de vrijstelling van 10.000 euro niet volledig, dan kan je tot 1.000 euro per jaar doorschuiven naar de volgende jaren, met een maximum van 15.000 euro per persoon. Je claimt dat in je belastingaangifte. Voor koppels geldt dit per persoon.</p></details>
 <details><summary>Wat is de taks op effectenrekeningen?</summary><p>Die geldt alleen als de gemiddelde waarde van je effectenrekening boven 1 miljoen euro ligt. Het tarief steeg in 2026 van 0,15% naar 0,30%.</p></details>
 <details><summary>Wat is rente op rente?</summary><p>Je rendement uit het ene jaar levert het volgende jaar zelf weer rendement op. Daardoor groeit je vermogen steeds sneller. De belangrijkste factoren zijn de looptijd, hoeveel je inlegt en hoe lang je het geld laat staan.</p></details>
 <details><summary>Waarom zijn kosten zo belangrijk?</summary><p>Een klein verschil in jaarlijkse kosten lijkt onschuldig, maar het werkt elk jaar door op je volledige vermogen. Probeer in de calculator eens 0,2% tegenover 1,5% bij dezelfde inleg en bekijk het verschil in eindwaarde.</p></details>
 <details><summary>Welk rendement moet ik aannemen?</summary><p>Niemand weet het. Gebruik een voorzichtige aanname en kijk ook naar de scenario’s met 2 procentpunt meer of minder rendement in de doelplanner. Rendementen uit het verleden zijn geen garantie voor de toekomst, en je rendement hangt af van wat je koopt en van je kosten.</p></details>
 </section>
 
-<footer>Beleggerskompas is een educatief hulpmiddel en geeft geen beleggings-, belasting- of juridisch advies. De regels kunnen wijzigen en je persoonlijke situatie telt. Raadpleeg zo nodig een erkende adviseur.</footer>
+<footer>Beleggerskompas is een educatief hulpmiddel en geeft geen beleggings-, belasting- of juridisch advies. De regels kunnen wijzigen en je persoonlijke situatie telt. Raadpleeg zo nodig een erkende adviseur. Bronnen: <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/meerwaardebelasting">FOD Financiën</a> en <a href="https://www.wikifin.be">Wikifin</a>. Deze site meet anonieme bezoekersaantallen met Umami, zonder cookies en zonder persoonlijke gegevens te bewaren.</footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);
 const n=id=>parseFloat($(id).value)||0;
 const eur=v=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
-function sim(p,m,rate,y){let b=p,a=[p];const i=rate/1200;for(let k=1;k<=y*12;k++){b=b*(1+i)+m;if(k%12==0)a.push(b)}return a}
+const mr=r=>Math.pow(1+r/100,1/12)-1;
+function sim(p,m,rate,y){let b=p,a=[p];const i=mr(rate);for(let k=1;k<=y*12;k++){b=b*(1+i)+m;if(k%12==0)a.push(b)}return a}
 function rente(){
  const p=n('p'),m=n('m'),y=Math.max(1,Math.min(60,Math.round(n('y')))),r=n('r'),c=n('c'),inf=n('i');
  const net=sim(p,m,r-c,y),gross=sim(p,m,r,y),end=net[y],paid=p+m*12*y;
@@ -177,25 +180,26 @@ function draw(net,y,p,m){
  x.textAlign='left';x.fillStyle=ac;x.fillText('Vermogen',L+8,T+12);x.fillStyle=mu;x.fillText('Ingelegd (stippellijn)',L+84,T+12)
 }
 function tax(){
- const b=n('b'),s=n('s'),o=n('o'),e=n('e'),bp=Math.min(100,n('bd'));
- const gain=s-b,share=bp>=10?bp/100:0,bondG=gain>0?gain*share:0,eqG=gain-bondG;
+ const b=n('b'),s=n('s'),o=n('o'),e=n('e');
+ const gain=s-b,bondG=gain>0?Math.min(gain,Math.max(0,n('bd'))):0,eqG=gain-bondG;
  const taxable=Math.max(0,eqG+o-e),t=taxable*0.10+bondG*0.30;
  const held=Math.max(0,eqG)*0.10+bondG*0.30,back=Math.max(0,held-t);
  $('t1').textContent=eur(t);$('t2').textContent=eur(gain);$('t3').textContent=eur(s-t);$('t4').textContent=eur(held);$('t5').textContent=eur(back);
- $('tn').textContent=gain<=0?'Geen winst op deze verkoop, dus geen meerwaardebelasting. Een verlies kan je mogelijk aftrekken van winsten in hetzelfde jaar.':taxable==0&&bondG==0?'Je blijft binnen de vrijstelling: je betaalt geen meerwaardebelasting. Bij opt-in kan je wat de bank inhield terugvorderen via je aangifte.':'Het belastbare deel is je winst min de vrijstelling, aan 10%'+(bondG>0?', plus 30% op het obligatiegedeelte.':'.')
+ $('tn').textContent=gain<=0?'Geen winst op deze verkoop, dus geen meerwaardebelasting. Een verlies kan je mogelijk aftrekken van winsten in hetzelfde jaar.':taxable==0&&bondG==0?'Je blijft binnen de vrijstelling: je betaalt geen meerwaardebelasting. Bij opt-in kan je wat de bank inhield terugvorderen via je aangifte.':'Het belastbare deel is je winst min de vrijstelling, aan 10%'+(bondG>0?', plus 30% op het rentedeel (Reynders-taks, zonder vrijstelling).':'.')
 }
-function need(G,P,rate,y){const N=y*12,i=rate/1200;if(Math.abs(i)<1e-12)return Math.max(0,(G-P)/N);const f=Math.pow(1+i,N);return Math.max(0,(G-P*f)*i/(f-1))}
+function need(G,P,rate,y){const N=y*12,i=mr(rate);if(Math.abs(i)<1e-12)return Math.max(0,(G-P)/N);const f=Math.pow(1+i,N);return Math.max(0,(G-P*f)*i/(f-1))}
 function doel(){
  const G0=n('gg'),P=n('gp'),y=Math.max(1,Math.min(60,Math.round(n('gy')))),r=n('gr'),c=n('gc'),inf=n('gi'),real=$('gm').value==='real';
  const G=real?G0*Math.pow(1+inf/100,y):G0,net=r-c,m=need(G,P,net,y),paid=P+m*12*y;
- $('d1').textContent=eur(m);$('d2').textContent=eur(paid);$('d3').textContent=eur(G-paid);
+ $('d1').textContent=eur(m);$('d2').textContent=eur(m===0?P:paid);$('d3').textContent=m===0?'–':eur(G-paid);
  $('d5').textContent=eur(need(G,P,net-2,y));$('d6').textContent=eur(need(G,P,net+2,y));
  $('dn').textContent=(real?'Je doel van '+eur(G0)+' in euro’s van vandaag is over '+y+' jaar nominaal ongeveer '+eur(G)+' (bij '+inf+'% inflatie). ':'')+(m===0?'Je startkapitaal haalt dit doel al zonder extra inleg.':'')
 }
 document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',()=>{rente();tax();doel()}));
 const tabs=document.querySelectorAll('nav button');
-function show(t){if(!document.getElementById(t))t='rente';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));rente()}
+function show(t){if(!document.getElementById(t))t='rente';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));tabs.forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===t);b.tabIndex=b.dataset.t===t?0:-1});rente()}
 tabs.forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.t}));
+document.querySelector('nav').addEventListener('keydown',e=>{const k=[...tabs],i=k.indexOf(document.activeElement);if(i<0)return;let j=i;if(e.key==='ArrowRight')j=(i+1)%k.length;else if(e.key==='ArrowLeft')j=(i-1+k.length)%k.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=k.length-1;else return;e.preventDefault();location.hash=k[j].dataset.t;k[j].focus()});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 addEventListener('resize',rente);
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',rente);
