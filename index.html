@@ -121,11 +121,11 @@ footer{margin-top:32px;font-size:13px;color:var(--mu);border-top:1px solid var(-
 <section id="meerwaarde" class="tax">
 <div class="grid">
 <div class="card">
-<label for="b">Aankoopwaarde (€) <small>of de waarde op 31/12/2025 als je vóór 2026 kocht</small></label><input id="b" type="number" inputmode="decimal" value="30000" min="0">
+<label for="b">Aankoopwaarde (€) <small>kocht je vóór 2026? Vul de waarde op 31/12/2025 in. Tot en met 2030 mag je op verzoek je hogere, aantoonbare aankoopprijs gebruiken, hoogstens om je winst tot 0 te brengen</small></label><input id="b" type="number" inputmode="decimal" value="30000" min="0">
 <label for="s">Verkoopwaarde (€)</label><input id="s" type="number" inputmode="decimal" value="52000" min="0">
-<label for="o">Andere gerealiseerde winsten (+) of verliezen (−) dit jaar (€)</label><input id="o" type="number" inputmode="decimal" value="0">
+<label for="o">Andere meerwaarden (+) of minderwaarden (−) op financiële activa dit jaar (€) <small>alleen binnen dezelfde categorie verrekenbaar</small></label><input id="o" type="number" inputmode="decimal" value="0">
 <label for="e">Vrijstelling (€) <small>10.000 per persoon, met overdracht tot 15.000</small></label><input id="e" type="number" inputmode="decimal" value="10000" min="0">
-<label for="bd">Waarvan rentedeel (TIS) in € <small>alleen bij fondsen met obligaties, zie je bankafschrift of fondsfiche, anders 0</small></label><input id="bd" type="number" inputmode="decimal" value="0" min="0">
+<label for="bd">Reyndersgrondslag in € <small>TIS bij verkoop min TIS bij aankoop, alleen bij fondsen met obligaties (zie afrekening of fondsfiche), anders 0</small></label><input id="bd" type="number" inputmode="decimal" value="0" min="0">
 </div>
 <div class="card">
 <div class="res">
@@ -133,18 +133,19 @@ footer{margin-top:32px;font-size:13px;color:var(--mu);border-top:1px solid var(-
 <div><span>Gerealiseerde winst</span><b id="t2">–</b></div>
 <div><span>Netto na belasting</span><b id="t3">–</b></div>
 <div><span>Bank houdt in (opt-in)</span><b id="t4">–</b></div>
-<div><span>Terug te vorderen via aangifte</span><b id="t5">–</b></div>
+<div><span id="t5l">Terug te vorderen via aangifte</span><b id="t5">–</b></div>
 </div>
 <p class="note" id="tn"></p>
-<p class="note">Indicatieve berekening, geen belasting- of beleggingsadvies. Vul de vrijstelling zelf in, inclusief eventuele overgedragen bedragen. Niet inbegrepen: beurstaks, makelaarskosten, dividendbelasting, bijzondere producten en overgangsregels. Laatst bijgewerkt: december 2026. Controleer altijd bij <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/meerwaardebelasting">FOD Financiën</a>.</p>
+<p class="note">Indicatieve berekening, geen belasting- of beleggingsadvies. Vul de vrijstelling zelf in, inclusief eventuele overgedragen bedragen. Beurstaks en makelaarskosten zijn niet aftrekbaar van je meerwaarde en zitten niet in deze berekening, net als dividendbelasting en bijzondere producten. Een negatief saldo na aftrek van de Reyndersgrondslag verrekenen we niet. Laatst bijgewerkt: december 2026. Controleer altijd bij <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/meerwaardebelasting">FOD Financiën</a>.</p>
 </div>
 </div>
 </section>
 
 <section id="uitleg">
 <details open><summary>Wat is de meerwaardebelasting?</summary><p>Sinds 1 januari 2026 betaal je meestal 10% belasting op winst die je realiseert bij de verkoop van financiële activa zoals aandelen, obligaties en fondsen. Elke belastingplichtige heeft een jaarlijkse vrijstelling van 10.000 euro, die geïndexeerd wordt. Alleen meerwaarden vanaf 2026 tellen mee, winsten van vroeger blijven buiten schot.</p></details>
+<details><summary>Ik kocht vóór 2026, welke aankoopwaarde gebruik ik?</summary><p>Normaal de waarde op 31 december 2025, zodat alleen de winst vanaf 2026 belast wordt. Voor verkopen tot en met 31 december 2030 mag je op verzoek je hogere, aantoonbare aankoopprijs gebruiken. Die kan je winst tot nul verlagen, maar nooit een aftrekbaar verlies veroorzaken. Bewaar dus je aankoopbewijzen.</p></details>
 <details><summary>Opt-in of opt-out?</summary><p>Bij opt-in houdt je bank automatisch 10% in op elke winst, zonder rekening te houden met je vrijstelling of minderwaarden. Je kan dat achteraf terugvorderen via je belastingaangifte. Bij opt-out geef je je meerwaarden zelf aan. Je keuze geldt doorgaans voor een volledig kalenderjaar en een wijziging gaat in op 1 januari van het volgende jaar. Alleen een Belgische bank of broker kan inhouden: bij een buitenlandse broker moet je je meerwaarden doorgaans zelf aangeven.</p></details>
-<details><summary>Wat is de Reynders-taks?</summary><p>Bij fondsen die (meer dan) 10% in obligaties beleggen, geldt 30% roerende voorheffing op het deel van de winst dat uit rente komt, de TIS (te vinden op je bankafschrift of de fondsfiche). Daarop geldt geen vrijstelling. Op de rest van de winst komt de meerwaardebelasting van 10%.</p></details>
+<details><summary>Wat is de Reynders-taks?</summary><p>Bij fondsen die (meer dan) 10% in obligaties beleggen, geldt 30% roerende voorheffing op het deel van de winst dat uit rente komt: het verschil tussen de TIS bij verkoop en bij aankoop (te vinden op je afrekening of de fondsfiche). Daarop geldt geen vrijstelling. Op de rest van de winst komt de meerwaardebelasting van 10%.</p></details>
 <details><summary>Kan ik mijn vrijstelling overdragen?</summary><p>Ja, beperkt. Gebruik je de vrijstelling van 10.000 euro niet volledig, dan kan je tot 1.000 euro per jaar doorschuiven naar de volgende jaren, met een maximum van 15.000 euro per persoon. Je claimt dat in je belastingaangifte. Voor koppels geldt dit per persoon.</p></details>
 <details><summary>Wat is de taks op effectenrekeningen?</summary><p>Die geldt alleen als de gemiddelde waarde van je effectenrekening boven 1 miljoen euro ligt. Het tarief steeg in 2026 van 0,15% naar 0,30%.</p></details>
 <details><summary>Wat is rente op rente?</summary><p>Je rendement uit het ene jaar levert het volgende jaar zelf weer rendement op. Daardoor groeit je vermogen steeds sneller. De belangrijkste factoren zijn de looptijd, hoeveel je inlegt en hoe lang je het geld laat staan.</p></details>
@@ -181,11 +182,11 @@ function draw(net,y,p,m){
 }
 function tax(){
  const b=n('b'),s=n('s'),o=n('o'),e=n('e');
- const gain=s-b,bondG=gain>0?Math.min(gain,Math.max(0,n('bd'))):0,eqG=gain-bondG;
+ const gain=s-b,bondG=Math.max(0,n('bd')),eqG=Math.max(0,gain-bondG);
  const taxable=Math.max(0,eqG+o-e),t=taxable*0.10+bondG*0.30;
- const held=Math.max(0,eqG)*0.10+bondG*0.30,back=Math.max(0,held-t);
- $('t1').textContent=eur(t);$('t2').textContent=eur(gain);$('t3').textContent=eur(s-t);$('t4').textContent=eur(held);$('t5').textContent=eur(back);
- $('tn').textContent=gain<=0?'Geen winst op deze verkoop, dus geen meerwaardebelasting. Een verlies kan je mogelijk aftrekken van winsten in hetzelfde jaar.':taxable==0&&bondG==0?'Je blijft binnen de vrijstelling: je betaalt geen meerwaardebelasting. Bij opt-in kan je wat de bank inhield terugvorderen via je aangifte.':'Het belastbare deel is je winst min de vrijstelling, aan 10%'+(bondG>0?', plus 30% op het rentedeel (Reynders-taks, zonder vrijstelling).':'.')
+ const held=eqG*0.10+bondG*0.30,diff=t-held;
+ $('t1').textContent=eur(t);$('t2').textContent=eur(gain);$('t3').textContent=eur(s-t);$('t4').textContent=eur(held);$('t5').textContent=eur(Math.abs(diff));$('t5l').textContent=diff>0.5?'Nog te betalen bij aangifte':'Terug te vorderen via aangifte';
+ $('tn').textContent=gain<=0&&bondG===0?'Geen winst op deze verkoop, dus geen meerwaardebelasting. Een verlies kan je mogelijk aftrekken van winsten in hetzelfde jaar.':taxable==0&&bondG==0?'Je blijft binnen de vrijstelling: je betaalt geen meerwaardebelasting. Bij opt-in kan je wat de bank inhield terugvorderen via je aangifte.':'Het belastbare deel is je winst min de vrijstelling, aan 10%'+(bondG>0?', plus 30% op het rentedeel (Reynders-taks, zonder vrijstelling).':'.')
 }
 function need(G,P,rate,y){const N=y*12,i=mr(rate);if(Math.abs(i)<1e-12)return Math.max(0,(G-P)/N);const f=Math.pow(1+i,N);return Math.max(0,(G-P*f)*i/(f-1))}
 function doel(){
