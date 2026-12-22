@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Beleggerskompas: rekenmachines voor Belgische beleggers</title>
-<meta name="description" content="Gratis Nederlandstalige rekenmachines voor Belgische beleggers: rente op rente met kosten en inflatie, en de meerwaardebelasting van 10% (opt-in of opt-out).">
+<meta name="description" content="Gratis Nederlandstalige rekenmachines voor Belgische beleggers: rente op rente met kosten en inflatie, een doelplanner (hoeveel moet ik inleggen?) en de meerwaardebelasting van 10% (opt-in of opt-out).">
 <link rel="canonical" href="https://beleggerskompas.be/">
 <meta name="theme-color" content="#0b6e6e">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_BE">
 <meta property="og:url" content="https://beleggerskompas.be/">
 <meta property="og:title" content="Beleggerskompas: rekenmachines voor Belgische beleggers">
-<meta property="og:description" content="Gratis Nederlandstalige rekenmachines voor Belgische beleggers: rente op rente met kosten en inflatie, en de meerwaardebelasting van 10% (opt-in of opt-out).">
+<meta property="og:description" content="Gratis Nederlandstalige rekenmachines voor Belgische beleggers: rente op rente met kosten en inflatie, een doelplanner (hoeveel moet ik inleggen?) en de meerwaardebelasting van 10% (opt-in of opt-out).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧭%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--tx:#12202e;--mu:#586577;--bd:#dde3ea;--ac:#0b6e6e;--ac2:#b25e09;--soft:#e8f2f2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -28,7 +28,7 @@ h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.01em}
 nav{display:flex;gap:6px;margin:18px 0;border-bottom:1px solid var(--bd);overflow-x:auto}
 nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);font:inherit;font-weight:600;padding:10px 14px;cursor:pointer;white-space:nowrap}
 nav button[aria-selected="true"]{color:var(--ac);border-color:var(--ac)}
-nav button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+nav button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 section{display:none}
 section.on{display:block}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
@@ -38,7 +38,7 @@ section.on{display:block}
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 label:first-child{margin-top:0}
 label small{font-weight:400;color:var(--mu)}
-input{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx)}
+input,select{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx)}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .res div{background:var(--soft);border-radius:8px;padding:10px 12px}
 .res .big{grid-column:1/-1}
@@ -63,6 +63,7 @@ footer{margin-top:32px;font-size:13px;color:var(--mu);border-top:1px solid var(-
 </header>
 <nav role="tablist" aria-label="Tools">
 <button role="tab" data-t="rente" aria-selected="true">Rente op rente</button>
+<button role="tab" data-t="doel" aria-selected="false">Doelplanner</button>
 <button role="tab" data-t="meerwaarde" aria-selected="false">Meerwaardebelasting</button>
 <button role="tab" data-t="uitleg" aria-selected="false">Uitleg en FAQ</button>
 </nav>
@@ -87,6 +88,31 @@ footer{margin-top:32px;font-size:13px;color:var(--mu);border-top:1px solid var(-
 </div>
 <canvas id="ch" role="img" aria-label="Grafiek van de groei van je vermogen"></canvas>
 <p class="note">Berekend met maandelijkse kapitalisatie en inleg aan het einde van elke maand. Rendement is een aanname, geen belofte. De belasting op je winst zit hier niet in, gebruik daarvoor de tab Meerwaardebelasting.</p>
+</div>
+</div>
+</section>
+
+<section id="doel">
+<div class="grid">
+<div class="card">
+<label for="gg">Doelbedrag (€)</label><input id="gg" type="number" inputmode="decimal" value="100000" min="0">
+<label for="gm">Het doelbedrag is uitgedrukt in</label><select id="gm"><option value="nom">gewone euro’s (nominaal)</option><option value="real">euro’s van vandaag</option></select>
+<label for="gp">Startkapitaal (€)</label><input id="gp" type="number" inputmode="decimal" value="2000" min="0">
+<label for="gy">Looptijd (jaren)</label><input id="gy" type="number" inputmode="numeric" value="20" min="1" max="60">
+<label for="gr">Verwacht rendement per jaar (%) <small>vóór kosten</small></label><input id="gr" type="number" inputmode="decimal" value="6" step="0.1">
+<label for="gc">Jaarlijkse kosten (%)</label><input id="gc" type="number" inputmode="decimal" value="0.3" step="0.05" min="0">
+<label for="gi">Inflatie per jaar (%)</label><input id="gi" type="number" inputmode="decimal" value="2" step="0.1">
+</div>
+<div class="card">
+<div class="res">
+<div class="big"><span>Maandelijks in te leggen</span><b id="d1">–</b></div>
+<div><span>Totaal ingelegd</span><b id="d2">–</b></div>
+<div><span>Daarvan rendement</span><b id="d3">–</b></div>
+<div><span>Bij 2 punten minder rendement</span><b id="d5">–</b></div>
+<div><span>Bij 2 punten meer rendement</span><b id="d6">–</b></div>
+</div>
+<p class="note" id="dn"></p>
+<p class="note">Berekend met maandelijkse kapitalisatie en inleg aan het einde van elke maand, na aftrek van kosten. Rendement is een aanname, geen belofte, bekijk daarom ook de scenario’s met meer of minder rendement. Belasting op je winst zit hier niet in.</p>
 </div>
 </div>
 </section>
@@ -121,6 +147,7 @@ footer{margin-top:32px;font-size:13px;color:var(--mu);border-top:1px solid var(-
 <details><summary>Wat is de taks op effectenrekeningen?</summary><p>Die geldt alleen als de gemiddelde waarde van je effectenrekening boven 1 miljoen euro ligt. Het tarief steeg in 2026 van 0,15% naar 0,30%.</p></details>
 <details><summary>Wat is rente op rente?</summary><p>Je rendement uit het ene jaar levert het volgende jaar zelf weer rendement op. Daardoor groeit je vermogen steeds sneller. De belangrijkste factoren zijn de looptijd, hoeveel je inlegt en hoe lang je het geld laat staan.</p></details>
 <details><summary>Waarom zijn kosten zo belangrijk?</summary><p>Een klein verschil in jaarlijkse kosten lijkt onschuldig, maar het werkt elk jaar door op je volledige vermogen. Probeer in de calculator eens 0,2% tegenover 1,5% bij dezelfde inleg en bekijk het verschil in eindwaarde.</p></details>
+<details><summary>Welk rendement moet ik aannemen?</summary><p>Niemand weet het. Gebruik een voorzichtige aanname en kijk ook naar de scenario’s met 2 procentpunt meer of minder rendement in de doelplanner. Rendementen uit het verleden zijn geen garantie voor de toekomst, en je rendement hangt af van wat je koopt en van je kosten.</p></details>
 </section>
 
 <footer>Beleggerskompas is een educatief hulpmiddel en geeft geen beleggings-, belasting- of juridisch advies. De regels kunnen wijzigen en je persoonlijke situatie telt. Raadpleeg zo nodig een erkende adviseur.</footer>
@@ -157,14 +184,22 @@ function tax(){
  $('t1').textContent=eur(t);$('t2').textContent=eur(gain);$('t3').textContent=eur(s-t);$('t4').textContent=eur(held);$('t5').textContent=eur(back);
  $('tn').textContent=gain<=0?'Geen winst op deze verkoop, dus geen meerwaardebelasting. Een verlies kan je mogelijk aftrekken van winsten in hetzelfde jaar.':taxable==0&&bondG==0?'Je blijft binnen de vrijstelling: je betaalt geen meerwaardebelasting. Bij opt-in kan je wat de bank inhield terugvorderen via je aangifte.':'Het belastbare deel is je winst min de vrijstelling, aan 10%'+(bondG>0?', plus 30% op het obligatiegedeelte.':'.')
 }
-document.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{rente();tax()}));
+function need(G,P,rate,y){const N=y*12,i=rate/1200;if(Math.abs(i)<1e-12)return Math.max(0,(G-P)/N);const f=Math.pow(1+i,N);return Math.max(0,(G-P*f)*i/(f-1))}
+function doel(){
+ const G0=n('gg'),P=n('gp'),y=Math.max(1,Math.min(60,Math.round(n('gy')))),r=n('gr'),c=n('gc'),inf=n('gi'),real=$('gm').value==='real';
+ const G=real?G0*Math.pow(1+inf/100,y):G0,net=r-c,m=need(G,P,net,y),paid=P+m*12*y;
+ $('d1').textContent=eur(m);$('d2').textContent=eur(paid);$('d3').textContent=eur(G-paid);
+ $('d5').textContent=eur(need(G,P,net-2,y));$('d6').textContent=eur(need(G,P,net+2,y));
+ $('dn').textContent=(real?'Je doel van '+eur(G0)+' in euro’s van vandaag is over '+y+' jaar nominaal ongeveer '+eur(G)+' (bij '+inf+'% inflatie). ':'')+(m===0?'Je startkapitaal haalt dit doel al zonder extra inleg.':'')
+}
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',()=>{rente();tax();doel()}));
 const tabs=document.querySelectorAll('nav button');
 function show(t){if(!document.getElementById(t))t='rente';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));rente()}
 tabs.forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.t}));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 addEventListener('resize',rente);
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',rente);
-show(location.hash.slice(1));tax();
+show(location.hash.slice(1));tax();doel();
 </script>
 </body>
 </html>
