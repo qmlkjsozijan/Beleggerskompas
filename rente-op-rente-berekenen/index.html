@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rente op rente berekenen met kosten en inflatie | Beleggerskompas</title>
+<meta name="description" content="Bereken gratis hoe je vermogen groeit met rente op rente, met een maandelijkse inleg, jaarlijkse fondskosten en inflatie. Eenvoudig en in het Nederlands.">
+<link rel="canonical" href="https://beleggerskompas.be/rente-op-rente-berekenen/">
+<meta name="theme-color" content="#0b6e6e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://beleggerskompas.be/rente-op-rente-berekenen/">
+<meta property="og:title" content="Rente op rente berekenen met kosten en inflatie | Beleggerskompas">
+<meta property="og:description" content="Bereken gratis hoe je vermogen groeit met rente op rente, met een maandelijkse inleg, jaarlijkse fondskosten en inflatie. Eenvoudig en in het Nederlands.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧭%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="9bfb1192-a228-4bc1-8712-2f1447131f0a"></script>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="/">Beleggerskompas</a></header>
+<nav aria-label="Tools"><a href="/meerwaardebelasting-berekenen/">Belasting</a><a href="/rente-op-rente-berekenen/" aria-current="page">Rente op rente</a><a href="/doelplanner/">Doelplanner</a></nav>
+<h1>Rente op rente berekenen</h1>
+<p class="lead">Zie hoe je vermogen groeit met een startkapitaal en een maandelijkse inleg, en hoeveel de jaarlijkse kosten van je fonds en de inflatie ervan wegnemen.</p>
+<div style="margin-top:18px">
+<div class="grid">
+<div class="card">
+<label for="p">Startkapitaal (€)</label><input id="p" type="number" inputmode="decimal" value="5000" min="0">
+<label for="m">Maandelijkse inleg (€)</label><input id="m" type="number" inputmode="decimal" value="250" min="0">
+<label for="r">Verwacht rendement per jaar (%) <small>vóór kosten</small></label><input id="r" type="number" inputmode="decimal" value="6" step="0.1">
+<label for="c">Jaarlijkse kosten (%) <small>bv. TER van je ETF</small></label><input id="c" type="number" inputmode="decimal" value="0.3" step="0.05" min="0">
+<label for="i">Inflatie per jaar (%)</label><input id="i" type="number" inputmode="decimal" value="2" step="0.1">
+<label for="y">Looptijd (jaren)</label><input id="y" type="number" inputmode="numeric" value="25" min="1" max="60">
+</div>
+<div class="card">
+<div class="res">
+<div class="big"><span>Eindwaarde na kosten</span><b id="o1">–</b></div>
+<div><span>Totaal ingelegd</span><b id="o2">–</b></div>
+<div><span>Rendement (vóór belasting)</span><b id="o3">–</b></div>
+<div><span>Waarde in euro’s van vandaag</span><b id="o4">–</b></div>
+<div><span>Verlies door kosten</span><b id="o5">–</b></div>
+</div>
+<canvas id="ch" role="img" aria-label="Grafiek van de groei van je vermogen"></canvas>
+<p class="note">Het ingevoerde rendement is een effectief jaarrendement, omgerekend naar maanden. Kosten worden daarvan afgetrokken en de inleg gebeurt aan het einde van elke maand. Rendement is een aanname, geen belofte. De belasting op je winst zit hier niet in, gebruik daarvoor de tab Meerwaardebelasting.</p>
+</div>
+</div>
+</div>
+<h2>Veelgestelde vragen</h2>
+<details open><summary>Wat is rente op rente?</summary><p>Je rendement uit het ene jaar levert het volgende jaar zelf weer rendement op. Daardoor groeit je vermogen steeds sneller. De belangrijkste factoren zijn de looptijd, hoeveel je inlegt en hoe lang je het geld laat staan.</p></details>
+<details><summary>Waarom zijn kosten zo belangrijk?</summary><p>Een klein verschil in jaarlijkse kosten lijkt onschuldig, maar het werkt elk jaar door op je volledige vermogen. Probeer in de calculator eens 0,2% tegenover 1,5% bij dezelfde inleg en bekijk het verschil in eindwaarde.</p></details>
+<p class="more">Ook interessant: <a href="/doelplanner/">hoeveel moet ik maandelijks inleggen?</a> en <a href="/meerwaardebelasting-berekenen/">meerwaardebelasting berekenen</a>.</p>
+<footer>Beleggerskompas is een educatief hulpmiddel en geeft geen beleggings-, belasting- of juridisch advies. De regels kunnen wijzigen en je persoonlijke situatie telt. Raadpleeg zo nodig een erkende adviseur. Bronnen: <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/meerwaardebelasting">FOD Financiën</a> en <a href="https://www.wikifin.be">Wikifin</a>. Deze site meet anonieme bezoekersaantallen met Umami, zonder cookies en zonder persoonlijke gegevens te bewaren.</footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

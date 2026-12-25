@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoeveel moet ik maandelijks beleggen? Doelplanner | Beleggerskompas</title>
+<meta name="description" content="Kies een doelbedrag en een looptijd en bereken gratis hoeveel je maandelijks moet inleggen, ook als het rendement tegenvalt of meevalt.">
+<link rel="canonical" href="https://beleggerskompas.be/doelplanner/">
+<meta name="theme-color" content="#0b6e6e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://beleggerskompas.be/doelplanner/">
+<meta property="og:title" content="Hoeveel moet ik maandelijks beleggen? Doelplanner | Beleggerskompas">
+<meta property="og:description" content="Kies een doelbedrag en een looptijd en bereken gratis hoeveel je maandelijks moet inleggen, ook als het rendement tegenvalt of meevalt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧭%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="9bfb1192-a228-4bc1-8712-2f1447131f0a"></script>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="/">Beleggerskompas</a></header>
+<nav aria-label="Tools"><a href="/meerwaardebelasting-berekenen/">Belasting</a><a href="/rente-op-rente-berekenen/">Rente op rente</a><a href="/doelplanner/" aria-current="page">Doelplanner</a></nav>
+<h1>Hoeveel moet ik maandelijks beleggen?</h1>
+<p class="lead">Kies een doelbedrag en een looptijd en zie hoeveel je maandelijks moet inleggen, ook als het rendement tegenvalt of meevalt.</p>
+<div style="margin-top:18px">
+<div class="grid">
+<div class="card">
+<label for="gg">Doelbedrag (€)</label><input id="gg" type="number" inputmode="decimal" value="100000" min="0">
+<label for="gm">Het doelbedrag is uitgedrukt in</label><select id="gm"><option value="nom">gewone euro’s (nominaal)</option><option value="real">euro’s van vandaag</option></select>
+<label for="gp">Startkapitaal (€)</label><input id="gp" type="number" inputmode="decimal" value="2000" min="0">
+<label for="gy">Looptijd (jaren)</label><input id="gy" type="number" inputmode="numeric" value="20" min="1" max="60">
+<label for="gr">Verwacht rendement per jaar (%) <small>vóór kosten</small></label><input id="gr" type="number" inputmode="decimal" value="6" step="0.1">
+<label for="gc">Jaarlijkse kosten (%)</label><input id="gc" type="number" inputmode="decimal" value="0.3" step="0.05" min="0">
+<label for="gi">Inflatie per jaar (%)</label><input id="gi" type="number" inputmode="decimal" value="2" step="0.1">
+</div>
+<div class="card">
+<div class="res">
+<div class="big"><span>Maandelijks in te leggen</span><b id="d1">–</b></div>
+<div><span>Totaal ingelegd</span><b id="d2">–</b></div>
+<div><span>Daarvan rendement</span><b id="d3">–</b></div>
+<div><span>Maandelijkse inleg bij 2 punten minder rendement</span><b id="d5">–</b></div>
+<div><span>Maandelijkse inleg bij 2 punten meer rendement</span><b id="d6">–</b></div>
+</div>
+<p class="note" id="dn"></p>
+<p class="note">Het ingevoerde rendement is een effectief jaarrendement, omgerekend naar maanden, na aftrek van kosten. De inleg gebeurt aan het einde van elke maand. Rendement is een aanname, geen belofte, bekijk daarom ook de scenario’s met meer of minder rendement. Belasting op je winst zit hier niet in.</p>
+</div>
+</div>
+</div>
+<h2>Veelgestelde vragen</h2>
+<details open><summary>Welk rendement moet ik aannemen?</summary><p>Niemand weet het. Gebruik een voorzichtige aanname en kijk ook naar de scenario’s met 2 procentpunt meer of minder rendement in de doelplanner. Rendementen uit het verleden zijn geen garantie voor de toekomst, en je rendement hangt af van wat je koopt en van je kosten.</p></details>
+<details><summary>Wat is rente op rente?</summary><p>Je rendement uit het ene jaar levert het volgende jaar zelf weer rendement op. Daardoor groeit je vermogen steeds sneller. De belangrijkste factoren zijn de looptijd, hoeveel je inlegt en hoe lang je het geld laat staan.</p></details>
+<p class="more">Ook interessant: <a href="/rente-op-rente-berekenen/">rente op rente berekenen</a> en <a href="/meerwaardebelasting-berekenen/">meerwaardebelasting berekenen</a>.</p>
+<footer>Beleggerskompas is een educatief hulpmiddel en geeft geen beleggings-, belasting- of juridisch advies. De regels kunnen wijzigen en je persoonlijke situatie telt. Raadpleeg zo nodig een erkende adviseur. Bronnen: <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/meerwaardebelasting">FOD Financiën</a> en <a href="https://www.wikifin.be">Wikifin</a>. Deze site meet anonieme bezoekersaantallen met Umami, zonder cookies en zonder persoonlijke gegevens te bewaren.</footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
